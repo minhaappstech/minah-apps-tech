@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Minah Apps Tech is a Pakistan-based company focused on Android application development and mobile software solutions.">
+  <meta name="theme-color" content="#101827">
+  <title>Minah Apps Tech | Android App Development</title>
+  <style>
+    :root {
+      --navy: #101827;
+      --navy2: #17243a;
+      --blue: #4778f5;
+      --cyan: #55d6cf;
+      --ink: #172033;
+      --muted: #65718a;
+      --paper: #f6f8fc;
+      --white: #fff;
+      --line: #e7ebf3;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--white); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(16,24,39,.96); backdrop-filter: blur(12px); color: white; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.4px; font-size: 19px; }
+    .logo { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: #0d1a2d; background: linear-gradient(135deg,var(--cyan),#8aa8ff); font-weight: 900; }
+    nav { display: flex; gap: 28px; align-items: center; color: #d6deed; font-size: 14px; }
+    nav a:hover { color: var(--cyan); }
+    .nav-cta, .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; padding: 12px 18px; font-weight: 700; font-size: 14px; transition: .2s ease; }
+    .nav-cta, .btn.primary { background: var(--blue); color: white; }
+    .nav-cta:hover, .btn.primary:hover { background: #3265e8; transform: translateY(-1px); }
+    .hero { color: white; background: radial-gradient(circle at 82% 25%,rgba(71,120,245,.32),transparent 28%), linear-gradient(135deg,var(--navy),var(--navy2)); padding: 100px 0 105px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: var(--cyan); font-size: 12px; font-weight: 800; letter-spacing: 1.8px; text-transform: uppercase; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 5px rgba(85,214,207,.12); }
+    h1 { margin: 20px 0; font-size: clamp(42px,6vw,68px); line-height: 1.08; letter-spacing: -2.5px; }
+    .hero p { color: #c4cee0; font-size: 17px; max-width: 590px; margin: 0 0 30px; }
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
+    .btn.secondary { border: 1px solid rgba(255,255,255,.25); color: white; }
+    .btn.secondary:hover { background: rgba(255,255,255,.08); }
+    .visual { min-height: 340px; position: relative; display: grid; place-items: center; }
+    .orbit { width: 290px; height: 290px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; display: grid; place-items: center; position: relative; }
+    .orbit:before,.orbit:after { content:""; position:absolute; border:1px solid rgba(85,214,207,.22); border-radius:50%; }
+    .orbit:before { inset: 28px; } .orbit:after { inset: 58px; }
+    .phone { width: 130px; height: 230px; border: 7px solid #dce7fa; border-radius: 25px; background: linear-gradient(160deg,#4778f5,#55d6cf); box-shadow: 0 25px 70px rgba(0,0,0,.35); display:flex; align-items:center; justify-content:center; position:relative; z-index:1; }
+    .phone:before { content:""; position:absolute; top:7px; width:38px; height:5px; border-radius:8px; background:rgba(16,24,39,.55); }
+    .phone-mark { color:white; font-size:42px; font-weight:900; }
+    .float-card { position:absolute; z-index:2; padding:13px 16px; background:#fff; color:var(--ink); border-radius:13px; box-shadow:0 15px 40px rgba(0,0,0,.2); font-size:12px; font-weight:800; }
+    .float-card.one { top:48px; right:0; } .float-card.two { bottom:43px; left:0; }
+    section { padding: 82px 0; }
+    .section-head { max-width: 650px; margin-bottom: 38px; }
+    .kicker { color: var(--blue); font-size: 12px; letter-spacing: 1.7px; font-weight: 800; text-transform: uppercase; }
+    h2 { font-size: clamp(30px,4vw,42px); line-height:1.2; letter-spacing:-1.2px; margin:10px 0 13px; }
+    .section-head p, .about-copy p { color: var(--muted); margin:0; }
+    .services { background: var(--paper); }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { background:white; border:1px solid var(--line); border-radius:17px; padding:27px; box-shadow:0 8px 28px rgba(27,43,75,.035); }
+    .icon { width:48px; height:48px; display:grid; place-items:center; border-radius:13px; background:#edf2ff; color:var(--blue); font-size:22px; margin-bottom:18px; }
+    .card h3 { margin:0 0 8px; font-size:18px; }
+    .card p { color:var(--muted); font-size:14px; margin:0; }
+    .about-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:65px; align-items:center; }
+    .about-panel { border-radius:20px; padding:35px; color:white; background:linear-gradient(145deg,#17243a,#263d65); min-height:280px; display:flex; flex-direction:column; justify-content:space-between; }
+    .about-panel strong { font-size:30px; line-height:1.2; letter-spacing:-.8px; }
+    .about-panel span { color:#b9c8e1; font-size:14px; }
+    .about-copy p { margin:0 0 15px; }
+    .contact { background:var(--paper); }
+    .contact-box { background:var(--navy); color:white; border-radius:22px; padding:44px; display:flex; align-items:center; justify-content:space-between; gap:30px; }
+    .contact-box p { color:#c4cee0; margin:8px 0 0; }
+    .contact-box h2 { margin:0; }
+    footer { background:#0b1220; color:#aeb9cc; padding:26px 0; font-size:13px; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    footer a { color:#dce5f4; }
+    @media (max-width:800px) {
+      .hero-grid,.about-grid { grid-template-columns:1fr; gap:35px; }
+      .hero { padding:75px 0; }
+      .visual { min-height:300px; }
+      .cards { grid-template-columns:1fr 1fr; }
+      .contact-box { align-items:flex-start; flex-direction:column; padding:32px; }
+      nav { gap:14px; }
+    }
+    @media (max-width:560px) {
+      .wrap { width:min(100% - 30px,1120px); }
+      .nav { min-height:68px; }
+      nav a:not(.nav-cta) { display:none; }
+      .brand { font-size:16px; }
+      .hero { padding:65px 0; }
+      h1 { letter-spacing:-1.6px; }
+      .cards { grid-template-columns:1fr; }
+      section { padding:65px 0; }
+      .orbit { transform:scale(.86); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Minah Apps Tech home">
+        <span class="logo">M</span><span>Minah Apps Tech</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact" class="nav-cta">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Mobile technology &amp; innovation</div>
+          <h1>Building useful experiences for the Android world.</h1>
+          <p>Minah Apps Tech is a Pakistan-based company focused on Android application development and practical mobile software solutions.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#contact">Get in Touch</a>
+            <a class="btn secondary" href="#services">Explore Services</a>
+          </div>
+        </div>
+        <div class="visual" aria-hidden="true">
+          <div class="orbit"><div class="phone"><div class="phone-mark">M</div></div></div>
+          <div class="float-card one">✦ Android Development</div>
+          <div class="float-card two">● Simple · Useful · Reliable</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="kicker">What we do</div>
+          <h2>Mobile solutions with a clear purpose.</h2>
+          <p>We focus on creating straightforward digital tools that make everyday tasks easier for users.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="icon">▣</div>
+            <h3>Android App Development</h3>
+            <p>Development of Android applications designed around usability, performance, and practical features.</p>
+          </article>
+          <article class="card">
+            <div class="icon">⌘</div>
+            <h3>Mobile App Solutions</h3>
+            <p>Thoughtful mobile software solutions for common needs, workflows, and everyday productivity.</p>
+          </article>
+          <article class="card">
+            <div class="icon">◇</div>
+            <h3>App Improvement</h3>
+            <p>Ongoing refinement of app experiences, including usability updates and feature enhancements.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-panel">
+          <span>ABOUT MINAH APPS TECH</span>
+          <strong>Technology should make everyday life simpler.</strong>
+          <span>Pakistan · Android application development</span>
+        </div>
+        <div class="about-copy">
+          <div class="kicker">Who we are</div>
+          <h2>Focused on useful Android applications.</h2>
+          <p>Minah Apps Tech is a Pakistan-based Android development company. Our work centers on building mobile applications and software tools that are accessible, practical, and easy to use.</p>
+          <p>We value clear functionality, a user-friendly experience, and continuous improvement throughout the app development process.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <div>
+            <div class="kicker" style="color:#75e2dc">CONTACT</div>
+            <h2>Have a project in mind?</h2>
+            <p>For business enquiries, please contact Minah Apps Tech by email.</p>
+          </div>
+          <a class="btn primary" href="mailto:minhaappstech@gmail.com">minhaappstech@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Minah Apps Tech. All rights reserved.</span>
+      <span>Pakistan · <a href="mailto:minhaappstech@gmail.com">minhaappstech@gmail.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>
